@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leadora AI - Local Lead Discovery</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main id="app-shell">
+      <header class="nav">
+        <a class="brand" href="#top" aria-label="Leadora AI home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" role="img">
+              <path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z" />
+              <path d="m8.8 12 2.15 2.15L15.7 9.4" />
+            </svg>
+          </span>
+          <span>Leadora AI</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#how-it-works">How It Works</a>
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+        </nav>
+
+        <button class="nav-cta" data-scroll-search>
+          <span>Find Leads</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="hero" id="top">
+        <div class="hero-copy">
+          <div class="welcome-line">Welcome to Arham Agency</div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            AI-Powered Local Lead Discovery
+          </div>
+          <h1>Local Clients,<br />Ready to Discover.</h1>
+          <p>
+            Search any city, score real business opportunities and export a
+            clean lead list built for fast outreach.
+          </p>
+          <div class="hero-highlights" aria-label="Available demo markets">
+            <span>Karachi</span>
+            <span>Lahore</span>
+            <span>Dubai</span>
+            <span>London</span>
+          </div>
+        </div>
+
+        <div class="hero-workspace" aria-label="Leadora AI product preview">
+          <div class="preview-toolbar">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="preview-grid">
+            <div class="preview-card dark">
+              <small>Opportunity Score</small>
+              <strong>89</strong>
+              <span>High Opportunity</span>
+            </div>
+            <div class="preview-card">
+              <small>Category</small>
+              <strong>Restaurants</strong>
+              <span>Karachi</span>
+            </div>
+            <div class="preview-list">
+              <div><span></span><b>Website review</b><em>Strong fit</em></div>
+              <div><span></span><b>Local SEO</b><em>Open gap</em></div>
+              <div><span></span><b>Booking flow</b><em>Missing</em></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="search-panel" id="lead-search" aria-label="Lead search">
+          <form id="search-form">
+            <label>
+              <span>Business Category</span>
+              <input
+                id="category-input"
+                name="category"
+                type="text"
+                placeholder="e.g. Dentists"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <label>
+              <span>Location</span>
+              <input
+                id="location-input"
+                name="location"
+                type="text"
+                placeholder="e.g. New York"
+                autocomplete="off"
+                required
+              />
+            </label>
+            <button class="primary-button" type="submit">
+              <span>Find Leads</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </button>
+          </form>
+          <div class="search-meta">
+            <span id="plan-pill">Free Plan - 0 / 2 Free Leads</span>
+            <span>2 free lead searches included</span>
+          </div>
+          <div class="example-row" aria-label="Example searches">
+            <button type="button" data-example="Dentists|Karachi">Dentists in Karachi</button>
+            <button type="button" data-example="Restaurants|Lahore">Restaurants in Lahore</button>
+            <button type="button" data-example="Gyms|Dubai">Gyms in Dubai</button>
+            <button type="button" data-example="Lawyers|Karachi">Lawyers in Karachi</button>
+            <button type="button" data-example="Real Estate Agents|Lahore">Real Estate Agents in Lahore</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="loading-panel is-hidden" id="loading-panel" aria-live="polite">
+        <div class="loader-ring"></div>
+        <p id="loading-message">Finding local businesses...</p>
+        <div class="loading-track"><span id="loading-progress"></span></div>
+      </section>
+
+      <section class="results-section is-hidden" id="results-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">Lead Results</span>
+            <h2 id="results-title">Local businesses</h2>
+          </div>
+          <div class="results-actions">
+            <span class="limit-chip" id="limit-chip">Free Plan - 2 / 2 Free Leads</span>
+            <button class="secondary-button" id="export-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 21h14" />
+              </svg>
+              Export Leads
+            </button>
+          </div>
+        </div>
+
+        <div class="desktop-table" role="region" aria-label="Lead results table">
+          <table>
+            <thead>
+              <tr>
+                <th>Business Name</th>
+                <th>Category</th>
+                <th>Location</th>
+                <th>Rating</th>
+                <th>Website</th>
+                <th>Phone</th>
+                <th>Opportunity</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="lead-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="mobile-cards" id="mobile-leads" aria-label="Lead result cards"></div>
+        <div class="locked-leads is-hidden" id="locked-leads">
+          <div>
+            <strong id="locked-count">More leads are ready</strong>
+            <span>Upgrade to Pro to reveal every matching business for this search.</span>
+          </div>
+          <button class="primary-button compact" type="button" data-open-upgrade>Unlock Pro</button>
+        </div>
+      </section>
+
+      <section class="feature-band" id="features">
+        <div class="section-heading centered">
+          <span class="eyebrow">Features</span>
+          <h2>Everything needed to discover better local prospects.</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 10h18" />
+                <path d="M5 6h14" />
+                <path d="M7 14h10" />
+                <path d="M10 18h4" />
+              </svg>
+            </span>
+            <h3>Simple Search</h3>
+            <p>Enter a business type and location. Leadora AI handles the rest.</p>
+          </article>
+          <article>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 19V5" />
+                <path d="M4 19h16" />
+                <path d="m8 15 3-3 3 2 5-7" />
+              </svg>
+            </span>
+            <h3>Opportunity Scores</h3>
+            <p>Prioritize businesses with clearer signs of service opportunity.</p>
+          </article>
+          <article>
+            <span class="feature-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z" />
+                <path d="M14 3v6h6" />
+                <path d="M8 13h8" />
+                <path d="M8 17h5" />
+              </svg>
+            </span>
+            <h3>CSV Export</h3>
+            <p>Download your displayed leads and start outreach with a clean file.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">How It Works</span>
+            <h2>From search to outreach in three steps.</h2>
+          </div>
+        </div>
+        <div class="steps">
+          <article>
+            <span>01</span>
+            <h3>Search</h3>
+            <p>Choose a business category and location.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Analyze</h3>
+            <p>Discover businesses and identify high-potential opportunities.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Connect</h3>
+            <p>Export your best leads and start reaching potential clients.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="pricing-section" id="pricing">
+        <div class="section-heading centered">
+          <span class="eyebrow">Pricing</span>
+          <h2>Start free. Upgrade when the leads start working.</h2>
+        </div>
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Free</h3>
+            <strong>$0</strong>
+            <ul>
+              <li>2 Leads</li>
+              <li>Opportunity Scores</li>
+              <li>Basic Business Details</li>
+            </ul>
+            <button class="secondary-button full" type="button" data-scroll-search>Start Finding Clients</button>
+          </article>
+          <article class="price-card recommended">
+            <div class="recommended-label">Recommended</div>
+            <h3>Pro</h3>
+            <strong>$10<span>/month</span></strong>
+            <ul>
+              <li>Unlimited Lead Searches</li>
+              <li>Detailed Business Analysis</li>
+              <li>CSV Export</li>
+              <li>Priority Results</li>
+            </ul>
+            <button class="primary-button full" type="button" data-open-upgrade>Start Finding Clients</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="final-cta">
+        <h2>Your Next Client Could Be One Search Away.</h2>
+        <p>Start with 2 free leads. No credit card required.</p>
+        <button class="primary-button" type="button" data-scroll-search>Find Leads Free</button>
+      </section>
+    </main>
+
+    <section class="checkout-screen is-hidden" id="checkout-screen" aria-label="Demo checkout">
+      <button class="back-button" type="button" id="back-to-app">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="m11 18-6-6 6-6" />
+        </svg>
+        Back to Leadora AI
+      </button>
+      <div class="checkout-layout">
+        <aside class="checkout-summary">
+          <div class="brand checkout-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z" />
+                <path d="m8.8 12 2.15 2.15L15.7 9.4" />
+              </svg>
+            </span>
+            <span>Leadora AI</span>
+          </div>
+          <h1>Leadora AI Pro</h1>
+          <div class="checkout-price">$10<span>/month</span></div>
+          <ul>
+            <li>Unlimited Leads</li>
+            <li>Opportunity Analysis</li>
+            <li>CSV Export</li>
+            <li>Priority Results</li>
+          </ul>
+          <div class="totals">
+            <div><span>Subtotal</span><strong>$10.00</strong></div>
+            <div><span>Total due today</span><strong>$10.00</strong></div>
+          </div>
+        </aside>
+
+        <form class="payment-card" id="checkout-form">
+          <span class="eyebrow">Secure checkout</span>
+          <h2>Payment Details</h2>
+          <p class="demo-note">Demo only. Do not enter real card information.</p>
+          <label>
+            <span>Email Address</span>
+            <input type="email" id="checkout-email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span>Demo Card Number</span>
+            <input
+              type="text"
+              id="checkout-card"
+              inputmode="numeric"
+              placeholder="4242 4242 4242 4242"
+              required
+            />
+          </label>
+          <div class="payment-row">
+            <label>
+              <span>MM / YY</span>
+              <input type="text" id="checkout-expiry" placeholder="12 / 30" required />
+            </label>
+            <label>
+              <span>CVC</span>
+              <input type="text" id="checkout-cvc" placeholder="123" required />
+            </label>
+          </div>
+          <label>
+            <span>Cardholder Name</span>
+            <input type="text" id="checkout-name" placeholder="Demo User" required />
+          </label>
+          <label>
+            <span>Country</span>
+            <select id="checkout-country" required>
+              <option value="">Select country</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>United Arab Emirates</option>
+              <option>Pakistan</option>
+              <option>Canada</option>
+            </select>
+          </label>
+          <div class="payment-methods" aria-label="Accepted payment methods">
+            <span>Visa</span>
+            <span>Mastercard</span>
+            <span>Amex</span>
+            <span>Pay</span>
+          </div>
+          <button class="primary-button full" type="submit">Subscribe to Pro - $10</button>
+          <div class="checkout-safe">Secure checkout. Cancel anytime.</div>
+          <div class="success-message is-hidden" id="success-message">Demo Upgrade Successful</div>
+        </form>
+      </div>
+    </section>
+
+    <div class="modal-overlay is-hidden" id="upgrade-modal" role="dialog" aria-modal="true" aria-labelledby="upgrade-title">
+      <div class="upgrade-modal">
+        <button class="icon-button close-modal" id="close-upgrade" type="button" aria-label="Close upgrade modal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+        <div class="modal-heading">
+          <span class="eyebrow">Free limit reached</span>
+          <h2 id="upgrade-title">You've found your first 2 leads</h2>
+          <p>Upgrade to Pro to keep discovering potential clients.</p>
+        </div>
+        <div class="modal-plans">
+          <article class="modal-plan">
+            <h3>Free</h3>
+            <strong>$0</strong>
+            <ul>
+              <li>2 leads</li>
+              <li>Basic business details</li>
+              <li>Opportunity Score</li>
+            </ul>
+            <button class="secondary-button full" type="button" disabled>Current Plan</button>
+          </article>
+          <article class="modal-plan pro">
+            <div class="recommended-label">Recommended</div>
+            <h3>Pro</h3>
+            <strong>$10<span>/month</span></strong>
+            <ul>
+              <li>Unlimited Lead Searches</li>
+              <li>Business Analysis</li>
+              <li>Opportunity Scores</li>
+              <li>CSV Export</li>
+              <li>Priority Results</li>
+            </ul>
+            <button class="primary-button full" id="go-checkout" type="button">Upgrade to Pro</button>
+          </article>
+        </div>
+        <p class="cancel-note">Cancel anytime.</p>
+      </div>
+    </div>
+
+    <aside class="analysis-drawer is-hidden" id="analysis-drawer" aria-label="Business analysis panel">
+      <button class="icon-button close-drawer" id="close-drawer" type="button" aria-label="Close analysis">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+      <div id="analysis-content"></div>
+    </aside>
+
+    <div class="toast is-hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
